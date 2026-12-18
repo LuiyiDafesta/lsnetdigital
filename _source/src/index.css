@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+:root {
+  --brand-navy: #07111F;
+  --brand-cyan: #00D2FF;
+  --brand-gold: #FFC800;
+}

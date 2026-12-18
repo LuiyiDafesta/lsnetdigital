@@ -1,0 +1,15 @@
+# Dependencies & local env inside _source (keep root production build tracked for DonWeb Git Sync!)
+_source/node_modules/
+_source/.env
+_source/.env.local
+_source/.env.*.local
+_source/dist/
+_source/*.tsbuildinfo
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
