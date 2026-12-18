@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { AuthProvider } from '@/contexts/AuthContext';
@@ -19,6 +19,14 @@ function PortalShell() {
   const [liveStream, setLiveStream] = useState<LiveStreamSetting | null>(null);
   const [ticker, setTicker] = useState<BreakingTickerSetting | null>(null);
   const [loading, setLoading] = useState(true);
+  const location = useLocation();
+
+  useEffect(() => {
+    const dl = (window as unknown as { dataLayer?: Record<string, unknown>[] }).dataLayer;
+    if (dl) {
+      dl.push({ event: 'page_view', page_path: location.pathname + location.search });
+    }
+  }, [location.pathname, location.search]);
 
   const loadData = useCallback(async () => {
     const [catsRes, artsRes, vidsRes, setRes] = await Promise.all([
