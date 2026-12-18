@@ -54,7 +54,12 @@ export default function AuthPage({ allArticles }: { allArticles: Article[] }) {
             </div>
             <div>
               <h1 className="font-editorial text-2xl font-bold">{profile?.full_name || 'Lector'}</h1>
-              <p className="text-sm text-slate-500">{user.email} · Rol: <strong className="uppercase">{profile?.role || 'reader'}</strong></p>
+              <p className="text-sm text-slate-500">
+                {user.email} ·{' '}
+                <strong className="text-slate-700 dark:text-slate-200">
+                  {profile?.role === 'admin' ? 'Administrador' : profile?.role === 'editor' ? 'Editor' : 'Lector'}
+                </strong>
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-3">
