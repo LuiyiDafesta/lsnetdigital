@@ -57,14 +57,14 @@ export default function NewsletterBox({ source = 'portal_home' }: { source?: str
             </div>
           ) : (
             <form onSubmit={onSubmit} className="space-y-3">
-              <div className="flex flex-col sm:flex-row gap-2.5 w-full">
+              <div className="flex flex-wrap sm:flex-nowrap gap-2.5 w-full">
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="tu@correo.com"
-                  className="min-w-0 flex-1 w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00D2FF] focus:outline-none"
+                  className="min-w-[180px] flex-1 w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-[#00D2FF] focus:outline-none"
                 />
                 <button
                   type="submit"
