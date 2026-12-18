@@ -72,6 +72,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password,
       options: { data: { full_name: fullName } },
     });
+    if (!error) {
+      // Sincronizar automáticamente al usuario registrado en la audiencia de Emailit CRM
+      supabase.functions
+        .invoke('newsletter-subscribe', {
+          body: { email: email.trim().toLowerCase(), fullName: fullName.trim(), type: 'portal_user' },
+        })
+        .catch(() => {});
+    }
     return { error: error ? error.message : null };
   };
 
