@@ -1,0 +1,39 @@
+name: LsNet Digital - Revista Semanal Dominical
+
+on:
+  schedule:
+    # Todos los domingos a las 09:00 ART (12:00 UTC) — corre en la nube aunque la PC esté apagada
+    - cron: '0 12 * * 0'
+  workflow_dispatch:
+    inputs:
+      test_to:
+        description: 'Opcional: enviar solo a este correo de prueba (dejar vacío para enviar a todas las audiencias)'
+        required: false
+        default: ''
+
+jobs:
+  send-weekly-magazine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+      - name: Generate Magazine PDF & Send via Emailit
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          EMAILIT_API_KEY: ${{ secrets.EMAILIT_API_KEY }}
+          EMAILIT_AUDIENCE_ID: ${{ secrets.EMAILIT_AUDIENCE_ID }}
+          EMAILIT_USERS_AUDIENCE_ID: ${{ secrets.EMAILIT_USERS_AUDIENCE_ID }}
+        run: |
+          if [ -n "${{ github.event.inputs.test_to }}" ]; then
+            python _source/scripts/weekly_magazine.py --edition "EDICIÓN SEMANAL" --test-to "${{ github.event.inputs.test_to }}"
+          else
+            python _source/scripts/weekly_magazine.py --edition "EDICIÓN SEMANAL" --send-all
+          fi
