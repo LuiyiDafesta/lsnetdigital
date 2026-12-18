@@ -19,11 +19,26 @@ export default function AuthPage({ allArticles }: { allArticles: Article[] }) {
     setFeedback(null);
     if (mode === 'login') {
       const { error } = await signIn(email, password);
-      if (error) setFeedback({ type: 'err', text: error });
+      if (error) {
+        const low = error.toLowerCase();
+        if (low.includes('email not confirmed')) {
+          setFeedback({ type: 'err', text: 'Primero confirmá tu cuenta desde el correo de verificación que te enviamos.' });
+        } else if (low.includes('invalid login')) {
+          setFeedback({ type: 'err', text: 'Correo o contraseña incorrectos. Revisá tus datos e intentá nuevamente.' });
+        } else {
+          setFeedback({ type: 'err', text: 'No pudimos iniciar sesión. Revisá tus datos e intentá en unos segundos.' });
+        }
+      }
     } else {
       const { error } = await signUp(email, password, fullName);
-      if (error) setFeedback({ type: 'err', text: error });
-      else setFeedback({ type: 'ok', text: '¡Cuenta creada! Revisá tu correo si Supabase solicita confirmación, o iniciá sesión.' });
+      if (error) {
+        setFeedback({ type: 'err', text: 'No pudimos crear tu cuenta. Verificá que el correo sea válido y que la contraseña tenga al menos 6 caracteres.' });
+      } else {
+        setFeedback({
+          type: 'ok',
+          text: '¡Listo! Revisá tu correo electrónico (y la carpeta de Spam) para confirmar tu cuenta y empezar a usar LsNet Digital.',
+        });
+      }
     }
     setBusy(false);
   };

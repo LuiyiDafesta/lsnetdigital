@@ -18,8 +18,13 @@ export default function NewsletterBox({ source = 'portal_home' }: { source?: str
       setMsg('No pudimos registrar tu correo. Intentá nuevamente.');
       return;
     }
+    // Enviar correo de bienvenida con plantilla oficial de LsNet Digital vía Emailit
+    await supabase.functions.invoke('newsletter-subscribe', {
+      body: { email: cleanEmail, source },
+    }).catch(() => {});
+
     setStatus('ok');
-    setMsg('¡Listo! Ya estás suscripto al resumen semanal de LsNet Digital.');
+    setMsg('¡Suscripción confirmada! Te enviamos un correo de bienvenida desde noticias@lsnetdigital.com (revisá tu bandeja de entrada).');
     setEmail('');
   };
 
